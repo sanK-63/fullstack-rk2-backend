@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог товаров — Fullstack RK2</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📦 Каталог товаров</h1>
+      <div class="auth-box" id="authBox">
+        <button onclick="showAuthForm()">Вход / Регистрация</button>
+        <span id="userInfo" style="display:none; margin-left:10px;"></span>
+        <button onclick="logout()" id="logoutBtn" style="display:none;">Выход</button>
+      </div>
+    </header>
+
+    <!-- Форма входа/регистрации -->
+    <div id="authForm" class="card hidden">
+      <h2 id="authTitle">Вход</h2>
+      <form id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Email" required>
+        <input type="password" id="loginPassword" placeholder="Пароль" required>
+        <input type="text" id="regName" placeholder="Имя (только для регистрации)" style="display:none;">
+        <button type="submit" id="authSubmit">Войти</button>
+        <button type="button" id="switchAuth" style="margin-left:10px;">Нет аккаунта? Зарегистрироваться</button>
+      </form>
+      <div id="authError" class="error"></div>
+    </div>
+
+    <!-- Экран 1: Список товаров -->
+    <section id="productsSection" class="hidden">
+      <div class="toolbar">
+        <input type="text" id="searchInput" placeholder="Поиск по названию...">
+        <select id="categoryFilter">
+          <option value="">Все категории</option>
+        </select>
+        <button onclick="loadProducts()">Обновить</button>
+      </div>
+      <table id="productsTable">
+        <thead>
+          <tr>
+            <th>#</th><th>Товар</th><th>Категория</th><th>Автор</th><th>Цена</th><th>Действия</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div id="listError" class="error"></div>
+    </section>
+
+    <!-- Экран 2: Форма добавления / редактирования -->
+    <div id="productForm" class="card hidden">
+      <h2 id="formTitle">Добавление товара</h2>
+      <form id="itemForm">
+        <input type="hidden" id="itemId">
+        <input type="text" id="itemTitle" placeholder="Название товара" required>
+        <input type="text" id="itemPrice" placeholder="Цена" required>
+        <textarea id="itemDesc" placeholder="Описание"></textarea>
+        <select id="itemCategory"></select>
+        <button type="submit" id="formSubmit">Сохранить</button>
+        <button type="button" onclick="hideForm()" style="margin-left:10px;">Отмена</button>
+      </form>
+      <div id="formError" class="error"></div>
+    </div>
+
+    <button id="addBtn" class="hidden" onclick="showForm()">+ Добавить товар</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

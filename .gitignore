@@ -1,0 +1,34 @@
+# Зависимости и окружение
+node_modules/
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# База данных (локальные данные)
+pgdata/
+
+# Логи и системные файлы
+*.log
+.DS_Store
+Thumbs.db
+
+# Временные файлы Word
+~$*
+
+# Служебные Python-скрипты и временные файлы (не часть проекта)
+__pycache__/
+*.pyc
+*.pyo
+extract.py
+generate_*.py
+inspect_*.py
+verify_*.py
+assignment.txt
+title_structure.txt
+verify_*.txt
+inspect_*.txt
+
+# Неиспользуемый скриншот рабочего стола
+screenshots/current_screen.png
