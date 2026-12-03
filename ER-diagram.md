@@ -16,7 +16,7 @@
 |------|-----|----|----|----------|
 | id | SERIAL | ✅ | | Первичный ключ |
 | name | TEXT | | ❌ | Название категории |
-| slug | TEXT | | ❌ | Уникальный URL-슬러г |
+| slug | TEXT | | ❌ | Уникальный URL-slug |
 | created_at | TIMESTAMP | | ❌ | Дата создания |
 
 ### 3. products (товары)
@@ -35,11 +35,7 @@
 - **users 1:N products** — один пользователь добавил много товаров (`ON DELETE CASCADE`)
 
 ## Визуальная схема
-```
-users 1 ━━━━━━━━━━━━━━━━━━━━━ N products ━━━━━━━━━━━━━━━━━━━━━ 1 categories
-  id                              user_id                           id
-                                  category_id                       name
-                                                                      slug
-```
 
-Файл для отрисовки: можно перенести в [draw.io](https://app.diagrams.net/) или [dbdiagram.io](https://dbdiagram.io/).
+![ER-диаграмма базы данных](screenshots/er_diagram.png)
+
+Файл диаграммы: `screenshots/er_diagram.png` (экспорт в PNG, 300 dpi).
