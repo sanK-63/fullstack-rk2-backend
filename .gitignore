@@ -29,6 +29,9 @@ assignment.txt
 title_structure.txt
 verify_*.txt
 inspect_*.txt
+final_check.txt
+title_check.txt
+title_gen.txt
 
 # Неиспользуемый скриншот рабочего стола
 screenshots/current_screen.png
